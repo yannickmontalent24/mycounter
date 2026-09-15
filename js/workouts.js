@@ -110,8 +110,8 @@ export const PHASES = [
             name: 'Goblet squat',
             instructions: 'Hold one dumbbell vertically against your chest, feet shoulder-width, squat down until thighs are at least parallel to floor, drive back up.',
             weeks: { 1: '3x10', 2: '3x10', 3: '3x10' },
-            image: null, // TODO: no artwork yet, see images/exercises/README.md
-            link: 'https://www.muscleandstrength.com/exercises/goblet-squat.html',
+            image: 'images/exercises/goblet-squat.svg',
+            link: 'https://www.muscleandstrength.com/exercises/dumbbell-goblet-squat',
           },
           {
             name: 'Bulgarian split squat',
@@ -124,8 +124,8 @@ export const PHASES = [
             name: 'Single-leg RDL',
             instructions: 'Stand on one leg holding a dumbbell in the opposite hand, hinge at the hip while extending the free leg back, keep back flat, return to standing.',
             weeks: { 1: '3x8/leg', 2: '3x8/leg', 3: '3x8/leg' },
-            image: null, // TODO: no artwork yet, see images/exercises/README.md
-            link: 'https://www.muscleandstrength.com/exercises/single-leg-romanian-deadlift.html',
+            image: 'images/exercises/single-leg-rdl.svg',
+            link: 'https://www.muscleandstrength.com/exercises/single-leg-one-dumbbell-deadlift',
           },
           {
             name: 'Standing calf raises',
@@ -166,8 +166,8 @@ export const PHASES = [
             name: 'Bird dog',
             instructions: 'On hands and knees, extend one arm and the opposite leg until level with your back, hold briefly, return, alternate.',
             weeks: { 1: '3x10/side', 2: '3x10/side', 3: '3x10/side' },
-            image: null, // TODO: no artwork yet, see images/exercises/README.md
-            link: 'https://www.muscleandstrength.com/exercises/bird-dog.html',
+            image: 'images/exercises/bird-dog.svg',
+            link: 'https://www.muscleandstrength.com/exercises/contralateral-bird-dog',
           },
           {
             name: 'Russian twist (one dumbbell)',
@@ -180,8 +180,8 @@ export const PHASES = [
             name: 'Glute bridge',
             instructions: 'Lie on back, knees bent, feet flat on floor, drive hips up until body forms a straight line from shoulders to knees, squeeze glutes, lower under control.',
             weeks: { 1: '3x12', 2: '3x12', 3: '3x12' },
-            image: null, // TODO: no artwork yet, see images/exercises/README.md
-            link: 'https://www.muscleandstrength.com/exercises/glute-bridge.html',
+            image: 'images/exercises/glute-bridge.svg',
+            link: 'https://www.muscleandstrength.com/exercises/bodyweight-glute-bridge',
           },
         ],
       },

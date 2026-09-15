@@ -1,6 +1,6 @@
 // Cache-first app shell. GitHub Pages can't set custom Cache-Control headers, so
 // cache-busting on deploy happens here: bump CACHE_VERSION and old caches are dropped on activate.
-const CACHE_VERSION = 'v42';
+const CACHE_VERSION = 'v43';
 const CACHE_NAME = `calorie-tracker-${CACHE_VERSION}`;
 
 // Paths are relative to this file's own scope so this works unmodified whether the app is
@@ -36,6 +36,10 @@ const SHELL_FILES = [
   'images/exercises/side-plank.svg',
   'images/exercises/dead-bug.svg',
   'images/exercises/russian-twist.svg',
+  'images/exercises/goblet-squat.svg',
+  'images/exercises/single-leg-rdl.svg',
+  'images/exercises/bird-dog.svg',
+  'images/exercises/glute-bridge.svg',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-512-maskable.png',
