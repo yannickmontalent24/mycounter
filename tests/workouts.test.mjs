@@ -18,6 +18,7 @@ function test(name, fn) {
 
 const phase1 = PHASES[0];
 const phase2 = PHASES[1];
+const phase3 = PHASES[2];
 
 test('phase 1 runs the three weeks stated in the brief', () => {
   assert.equal(phase1.startDate, '2026-08-24');
@@ -142,8 +143,50 @@ test('activePhase: hands off to phase 2 once it starts, phase 1 still resolves f
   assert.equal(activePhase(PHASES, '2026-09-20').id, 'phase-2-bodyweight');
 });
 
+test('activePhase: phase 2 keeps showing in the gap before phase 3 starts', () => {
+  assert.equal(activePhase(PHASES, '2026-11-20').id, 'phase-2-bodyweight');
+});
+
 test('activePhase: keeps showing the last programme after it ends, not nothing', () => {
-  assert.equal(activePhase(PHASES, '2026-12-25').id, 'phase-2-bodyweight');
+  assert.equal(activePhase(PHASES, '2027-03-01').id, 'phase-3-climb-strength');
+});
+
+test('phase 3 starts 1 Dec 2026 and runs four weeks', () => {
+  assert.equal(phase3.startDate, '2026-12-01');
+  assert.equal(phase3.weeks, 4);
+  assert.equal(phaseEndDate(phase3), '2026-12-28');
+  assert.equal(activePhase(PHASES, '2026-12-01').id, 'phase-3-climb-strength');
+});
+
+test('phase 3 carries six exercises on each of Tuesday and Thursday', () => {
+  assert.deepEqual(phase3.days.map(d => d.weekday), ['tue', 'thu']);
+  for (const day of phase3.days) assert.equal(day.exercises.length, 6);
+});
+
+test('phase 3 is right-shoulder safe: no planks on both arms, no overhead, weights left hand only', () => {
+  const banned = /machine|box jump|overhead|push.?up|both hands|behind your head|switch sides/i;
+  for (const day of phase3.days) {
+    for (const ex of day.exercises) {
+      assert.ok(!banned.test(ex.name + ' ' + ex.instructions.replace('not behind your head', '')), `${ex.name} loads the right shoulder`);
+      if (/dumbbell/i.test(ex.instructions) && !/on your hips|resting across your hips/i.test(ex.instructions)) {
+        assert.match(ex.instructions, /LEFT hand/, `${ex.name} must keep the dumbbell in the left hand`);
+      }
+    }
+  }
+});
+
+test('every phase 3 exercise has four weeks, offline-usable instructions, its own artwork and an https link', () => {
+  const images = new Set();
+  for (const day of phase3.days) {
+    for (const ex of day.exercises) {
+      for (const week of [1, 2, 3, 4]) assert.ok(ex.weeks[week], `${ex.name} is missing week ${week}`);
+      assert.ok(ex.instructions.length > 40, `${ex.name} instructions are too thin to use offline`);
+      assert.ok(ex.link && ex.link.startsWith('https://'), `${ex.name} needs an https link`);
+      assert.ok(ex.image && !ex.image.startsWith('/'), `${ex.name} needs a relative image path`);
+      images.add(ex.image);
+    }
+  }
+  assert.equal(images.size, 12, 'each phase 3 exercise has its own illustration');
 });
 
 test('activePhase: with several phases, picks the one covering the date', () => {
